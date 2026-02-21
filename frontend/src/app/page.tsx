@@ -2,15 +2,13 @@
 // Necessário para renderizar este componente no lado do cliente (usa animações e interatividade)
 
 import CoinRain from "@/app/components/CoinRain"; // Efeito visual de moedas caindo
-import {Jaro} from "next/font/google"; // Fonte personalizada
+
 import {motion} from "framer-motion"; // Biblioteca para animações
 import Image from "next/image";
+import Script from "next/script";
 
 // Configuração da fonte Jaro
-const jaro = Jaro({
-    subsets: ["latin"],
-    weight: "400",
-});
+
 
 // Ícones e tooltips que aparecem na barra lateral
 const tooltips = [
@@ -22,6 +20,17 @@ const tooltips = [
 // Componente principal da Landing Page
 export default function LandingPage() {
     return (
+        
+        <>
+        <Script id="microsoft-clarity" strategy="afterInteractive">
+                {`
+                    (function(c,l,a,r,i,t,y){
+                        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+                        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+                        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+                    })(window, document, "clarity", "script", "tvolq13xii");
+                `}
+            </Script>
         <main
             className="h-screen flex flex-col text-white relative overflow-hidden bg-cover bg-center"
             style={{backgroundImage: `url('/img/background-image.png')`}} // Imagem de fundo
@@ -29,27 +38,27 @@ export default function LandingPage() {
             <CoinRain/> {/* Animação de moedas caindo */}
 
             {/* Barra lateral fixa com ícones e tooltips */}
-            <div className="fixed top-1/2 left-4 z-30 flex flex-col gap-6 -translate-y-1/2">
+            <div className="fixed top-1/2 left-4 z-30 flex flex-col gap-6 -translate-y-1/2 ">
                 {tooltips.map(({icon, text, color}, index) => (
                     <div className="group relative flex items-center" key={index}>
                         {/* Ícone com animação e destaque */}
-                        <motion.div
+                        {/* <motion.div
                             whileHover={{scale: 1.1}}
                             className="bg-[#163043cc] backdrop-blur-md border-2 p-4 rounded-xl shadow-md cursor-pointer"
                             style={{borderColor: color, boxShadow: `0 0 12px ${color}`}}
                         >
                             <span className="text-3xl">{icon}</span>
-                        </motion.div>
+                        </motion.div> */}
 
                         {/* Tooltip (aparece no hover) */}
-                        <motion.div
-                            initial={{opacity: 0, x: -10}}
+                        {/* <motion.div
+                            initial={{opacity: 0, x: 0}}
                             whileHover={{opacity: 1, x: 0}}
                             transition={{duration: 0.3}}
                             className="absolute left-16 bg-[#9CC5EB] text-[#163043] px-4 py-2 rounded-md whitespace-nowrap text-md font-bold shadow-lg"
                         >
                             {text}
-                        </motion.div>
+                        </motion.div> */}
                     </div>
                 ))}
             </div>
@@ -61,7 +70,7 @@ export default function LandingPage() {
                     {/* Logo */}
                     <div className="mb-6">
                         <Image
-                            width={400}
+                            width={550}
                             height={128}
                             src="/svg/EstudeMyLogo.svg"
                             alt="Logo Estude.My"
@@ -90,5 +99,6 @@ export default function LandingPage() {
                 </section>
             </div>
         </main>
+        </>
     );
 }
